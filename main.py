@@ -28,8 +28,8 @@ birthdate = f"{int(rows[0]['month'])}-{int(rows[0]['day'])}"
 
 
 # 3. If step 2 is true, pick a random letter from letter templates and replace the [NAME] with the person's actual name from birthdays.csv
-if "1961-12-21" == birthdate:
-    letter = random.choice(letters)
+#if "12-21" == birthdate:
+ #   letter = random.choice(letters)
 
     with open(f"./letter_templates/{letter}.txt", "r") as infile:
         data_l = infile.read()
