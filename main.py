@@ -29,24 +29,22 @@ birthdate = f"{int(rows[0]['month'])}-{int(rows[0]['day'])}"
 
 # 3. If step 2 is true, pick a random letter from letter templates and replace the [NAME] with the person's actual name from birthdays.csv
 #if "12-21" == birthdate:
- #   letter = random.choice(letters)
+letter = random.choice(letters)
 
-    with open(f"./letter_templates/{letter}.txt", "r") as infile:
-        data_l = infile.read()
-    print(rows[0]['name'])
-    updated_content = data_l.replace("[NAME]", rows[0]['name'])
-    print(updated_content)
-    # with open(f"{rows[0]['name']}.txt", "w") as outfile:
-    #     outfile.write(updated_content)
+with open(f"./letter_templates/{letter}.txt", "r") as infile:
+    data_l = infile.read()
+print(rows[0]['name'])
+updated_content = data_l.replace("[NAME]", rows[0]['name'])
+print(updated_content)
+# with open(f"{rows[0]['name']}.txt", "w") as outfile:
+#     outfile.write(updated_content)
 
 # 4. Send the letter generated in step 3 to that person's email address.
-    e_mail = "mirac.kavakli3@gmail.com"
-    password ="rsxm ocoo wnjb qbmc"
-    message = f"Subject: Happy Birthday!\n\n{updated_content}"
-    to = rows[0]['email']
-    connection = smtplib.SMTP("smtp.gmail.com")
-    connection.starttls()
-    connection.login(user=e_mail, password=password)
-    connection.sendmail(from_addr=e_mail, to_addrs="miracinyenisi@gmail.com", msg=message)
-
-
+e_mail = "mirac.kavakli3@gmail.com"
+password ="rsxm ocoo wnjb qbmc"
+message = f"Subject: Happy Birthday!\n\n{updated_content}"
+to = rows[0]['email']
+connection = smtplib.SMTP("smtp.gmail.com")
+connection.starttls()
+connection.login(user=e_mail, password=password)
+connection.sendmail(from_addr=e_mail, to_addrs="miracinyenisi@gmail.com", msg=message)
